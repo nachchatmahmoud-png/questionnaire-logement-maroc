@@ -32,13 +32,17 @@ app=Function('document','window',appSource+`
     ENTRY_COMMON,ENTRY_G2_SHARED,ENTRY_OFFICIAL_SHARED,ENTRY_G2_BENEFICIARY,ENTRY_G2_OTHER,ENTRY_OFFICIAL_BENEFICIARY,ENTRY_OFFICIAL_OTHER};
 `)(document,{addEventListener(){}});
 
+const daamSakaneContactValue='منصة دعم سكن – DaamSakane.ma → عبر خدمة «اتصل بنا» على المنصة الرسمية.';
+const daamSakaneContactLabel='منصة دعم السكن (DaamSakane.ma) – « اتصل بنا » أو « شكاياتي »';
+assert.deepEqual(app.contactChannels[0],[daamSakaneContactValue,daamSakaneContactLabel]);
+
 function base(q2='نعم',personal=false) {
   radioInputs.length=0; checkboxInputs.length=0; focused='';
   app.state.a={q1:'نعم',q2,status:personal?app.COMBINED_BENEFICIARY:app.statuses[1],
     ...(personal?{q3_detail:app.Q3_DETAIL_PERSONAL}:{}),
     official_daamsakane_web:'1',sourcePrincipale:'daamsakane',external_family:'1',no_official_reason:app.noOfficialReasons[0],
     contact_reel:'نعم',contact_reason:app.contactReasons[0],noninteraction_reason:app.nonInteractionReasons[0],
-    canal_dernier_contact:app.contactChannels[0],reponse_recue:'لا',
+    canal_dernier_contact:daamSakaneContactValue,reponse_recue:'لا',
     age:app.demographics.age[0],gender:app.demographics.gender[0],education:app.demographics.education[0],
     housing:app.demographics.housing[0],residence:'داخل المغرب',region:app.demographics.region[0],professional:app.demographics.professional[0]};
   app.G.interactionPerceptions.flatMap(([,rows])=>rows).forEach(([id])=>{app.state.a[id]='3';});
@@ -62,7 +66,7 @@ const cases=[
   {name:'motif de non-exposition',key:'no_official_reason',other:app.NO_OFFICIAL_REASON_OTHER,detail:'no_official_reason_other',step:'filters',setup(){app.state.a.q2='لا';},fixed:app.noOfficialReasons[0]},
   {name:'motif de contact',key:'contact_reason',other:app.CONTACT_REASON_OTHER,detail:'contact_reason_other_detail',step:'interaction',fixed:app.contactReasons[0]},
   {name:'motif de non-contact',key:'noninteraction_reason',other:app.NONINTERACTION_REASON_OTHER,detail:'noninteraction_reason_other_detail',step:'interaction',setup(){select('contact_reel','لا');},fixed:app.nonInteractionReasons[0]},
-  {name:'canal de contact',key:'canal_dernier_contact',other:app.OTHER_CONTACT_CHANNEL,detail:'contact_channel_other_detail',step:'interaction',fixed:app.contactChannels[0]},
+  {name:'canal de contact',key:'canal_dernier_contact',other:app.OTHER_CONTACT_CHANNEL,detail:'contact_channel_other_detail',step:'interaction',fixed:daamSakaneContactValue},
   {name:'situation de logement',key:'housing',other:app.HOUSING_OTHER,detail:'housing_other_detail',step:'demographics',fixed:app.demographics.housing[0]},
 ];
 const precision='تفصيل توضيحي <&" للتحقق';

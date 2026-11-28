@@ -29,6 +29,7 @@ un fichier correctif temporaire.
 - La réponse `لا` à `هل توصلتم برد بشأن هذا التواصل؟` conduit aux deux évaluations générales, puis à la compréhension.
 - La réponse `نعم` conduit d’abord à l’évaluation du retour reçu, puis aux deux évaluations générales et à la compréhension.
 - Les questions, affirmations et choix de réponse du site doivent correspondre mot pour mot à ceux du Google Form.
+- Pour `canal_dernier_contact`, la modalité Daam Sakane affiche `منصة دعم السكن (DaamSakane.ma) – « اتصل بنا » أو « شكاياتي »`. Elle conserve sa valeur historique et l’identifiant Google Forms de chaque parcours.
 - Les valeurs du statut et du canal sont envoyées directement, sans conversion vers d’anciennes formulations.
 - L’instruction de la section 3 sur les canaux interactifs conserve mot pour mot la formulation validée commençant par `يرجى الإجابة بناءً على معرفتكم أو تجربتكم`.
 - Le site envoie les réponses au formulaire Google actif identifié dans le fichier principal.
